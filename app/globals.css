@@ -1,398 +1,124 @@
-@import "tailwindcss";
-@plugin "daisyui" { themes: light --default; }
-@plugin "daisyui" {
-  themes: light --default;
-  root: "#user-header";
-  prefix: "dui-";
-  include: navbar, menu, button, card, input, fieldset, label, select, stat, table, badge, alert, loading, skeleton, footer, dock, link;
+@import 'tailwindcss';
+
+/*
+ * ChargeHub design tokens.
+ *
+ * The visual language comes from car-park wayfinding. Colour is information,
+ * never decoration:
+ *   park   (blue)   parking bays
+ *   charge (green)  charging bays, success
+ *   mark   (yellow) line-marking yellow: holds, things waiting on you
+ *   fault  (red)    out of service, errors
+ * One type family (Barlow, modelled on road signage); the condensed cut is
+ * used for bay plates and headings.
+ */
+@theme {
+  --font-sans: 'Barlow', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Barlow', ui-sans-serif, sans-serif;
+
+  --color-concrete: #eef1f0;
+  --color-surface: #ffffff;
+  --color-line: #cfd7d5;
+  --color-line-strong: #a9b5b2;
+  --color-ink: #1d2b33;
+  --color-ink-2: #4b5c65;
+  --color-ink-3: #74838b;
+
+  --color-park: #2350b8;
+  --color-park-soft: #e6ecfa;
+  --color-charge: #0b7350;
+  --color-charge-soft: #e1f1ea;
+  --color-mark: #f0c02f;
+  --color-mark-soft: #fcf3d4;
+  --color-mark-ink: #6b5200;
+  --color-fault: #bf3326;
+  --color-fault-soft: #f8e5e2;
+
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 8px;
+
+  /* Type scale (ratio ~1.2), sizes in rem with matching line heights */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.15rem;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.35rem;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.6rem;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 1.9rem;
+  --text-2xl: 1.875rem;
+  --text-2xl--line-height: 2.2rem;
+  --text-3xl: 2.375rem;
+  --text-3xl--line-height: 2.6rem;
+  --text-4xl: 3rem;
+  --text-4xl--line-height: 3.1rem;
 }
 
+@layer base {
+  html {
+    background: var(--color-concrete);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
 
+  body {
+    min-height: 100dvh;
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+  }
 
-/* Shared natural-green palette for the user header and account forms. */
-[data-theme="light"].ev-green {
-  --color-base-100: #ffffff;
-  --color-base-200: #f7f9fb;
-  --color-base-300: #dce5ee;
-  --color-base-content: #10241d;
-  --color-primary: #009b70;
-  --color-primary-content: #ffffff;
-  --color-secondary: #527f56;
-  --color-secondary-content: #ffffff;
-  --color-accent: #c6e8b8;
-  --color-accent-content: #10241d;
-  --color-neutral: #002f25;
-  --color-neutral-content: #ffffff;
-}
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.005em;
+    text-wrap: balance;
+  }
 
+  p {
+    text-wrap: pretty;
+  }
 
-.ev-green {
-  --radius-box: 1rem;
-  --radius-field: 0.5rem;
-}
-.ev-green .dui-btn-primary {
-  box-shadow: none;
-}
-.ev-green .dui-input, .ev-green .dui-select {
-  background-color: var(--color-base-100);
-}
-.ev-green .dui-table th {
-  color: #52645d;
-  background: #f0f5f2;
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-.ev-green .dui-table td, .ev-green .dui-table th {
-  padding: 1rem 1.25rem;
-}
-.ev-green .dui-table tbody tr:hover {
-  background: #f7faf8;
-}
-.ev-green :focus-visible {
-  outline-color: #009b70;
-  outline-offset: 3px;
-}
+  /* Numbers that line up: money, times, kWh, counts. */
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
 
-/* User portal design tokens and consistent interaction states. */
-.ev-green {
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  --color-base-300: #e2eae6;
-}
-.ev-green .dui-card, .ev-green .dui-stat {
-  box-shadow: 0 2px 8px rgb(16 36 29 / 3%);
-}
-.ev-green .dui-btn {
-  font-weight: 600;
-  text-transform: none;
-}
-.ev-green .dui-btn-primary {
-  background: #00865f;
-  border-color: #00865f;
-}
-.ev-green .dui-btn-primary:hover:not(:disabled) {
-  background: #006e4f;
-  border-color: #006e4f;
-}
-.ev-green .dui-table tbody tr {
-  border-color: #edf1ef;
-}
-.ev-green .dui-menu-active {
-  background: #e6f5ed;
-  color: #006e4f;
-}
-.ev-green .dui-input:focus, .ev-green .dui-select:focus {
-  border-color: #009b70;
-}
-.ev-green .dui-table td {
-  font-size: 0.875rem;
-}
-@media (prefers-reduced-motion: reduce) {
-  .ev-green *, .ev-green *::before, .ev-green *::after {
-    scroll-behavior: auto !important;
-    transition: none !important;
+  :focus-visible {
+    outline: 2px solid var(--color-park);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-mark);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-/* A single visual language across the driver portal. */
-[data-theme="light"].ev-green {
-  --color-base-200: #f8faf6;
-  --color-base-300: #dfe7df;
-  --color-base-content: #111b29;
-  --color-primary: #00815d;
-  --color-neutral: #002f25;
+/* Leaflet controls in the house style */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #dfe5e3;
 }
-.ev-green .dui-btn-primary {
-  border-radius: 999px;
-  background: #002f25;
-  border-color: #002f25;
-  padding-inline: 1.4rem;
+.leaflet-control-zoom a {
+  color: var(--color-ink) !important;
 }
-.ev-green .dui-btn-primary:hover:not(:disabled) {
-  background: #005541;
-  border-color: #005541;
+.leaflet-control-attribution {
+  font-size: 11px;
 }
-.ev-green .dui-fieldset {
-  border: none;
-  background: transparent;
-  padding: 0;
-}
-.ev-green .dui-fieldset-legend {
-  font-size: 0.8rem;
-  color: #526575;
-}
-.ev-green .dui-stat-value {
-  color: #00815d;
-}
-.ev-green .dui-card {
-  border-radius: 1.25rem;
-}
-.ev-green .dui-input, .ev-green .dui-select {
-  min-height: 2.75rem;
-  font-size: 0.875rem;
-}
-
-
-
-/* Keep the dock icons and active indicator within the header layout. */
-.user-header-dock.dui-dock {
-  position: static;
-  inset: auto;
-  width: clamp(10.5rem, 25vw, 16rem);
-  height: 3.5rem;
-  padding: 0;
-  border: 0;
-  z-index: auto;
-}
-.user-header-dock.dui-dock > a {
-  margin-bottom: 0;
-}
-
-/* Dashboard composition: explicit surfaces keep hero contrast independent of utility generation. */
-.driver-dashboard { max-width: 1180px; margin-inline: auto; color: #19372e; }
-.dashboard-welcome {
-  display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  align-items: center;
-  min-height: 276px;
-  overflow: hidden;
-  position: relative;
-  border-radius: 24px;
-  background: linear-gradient(115deg, #103f34 0%, #145643 65%, #287255 100%);
-  color: #fff;
-  border: 1px solid #235d49;
-}
-.dashboard-welcome-copy { position: relative; z-index: 1; padding: 32px 38px; }
-.dashboard-welcome-copy > p:first-child { color: #c7eaa8; font-size: 10px; letter-spacing: .17em; }
-.dashboard-welcome-copy h2 { color: white; font-size: clamp(27px, 3vw, 38px); line-height: 1.14; font-weight: 650; margin-top: 13px; }
-.dashboard-welcome-copy > p:nth-of-type(2) { color: #d1e3da; max-width: 370px; font-size: 13px; line-height: 1.75; }
-.dashboard-book-button {
-  display: inline-flex; align-items: center; gap: 24px; margin-top: 20px;
-  background: #dcf6ba; color: #163e2c; border-radius: 12px;
-  min-height: 44px; padding: 10px 18px; font-size: 13px; font-weight: 700;
-}
-.dashboard-book-button:hover { background: #edfbdc; }
-.dashboard-welcome-art { align-self: stretch; display: flex; align-items: center; justify-content: center; padding: 0 20px; background: radial-gradient(ellipse at center, #89b78655, transparent 70%); }
-.dashboard-welcome-art svg { width: 100%; max-width: 345px; max-height: 285px; }
-.dashboard-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
-.driver-dashboard .dui-stat { padding: 21px; border-radius: 16px; border-color: #e2eae5; }
-.driver-dashboard .dui-stat-title { color: #687a71; font-size: 12px; }
-.driver-dashboard .dui-stat-value { color: #173e31; font-size: 29px; margin-top: 12px; }
-.dashboard-charts { display: grid; grid-template-columns: 1.55fr 1fr; gap: 20px; margin-top: 22px; }
-.driver-dashboard .dui-card { border-radius: 18px; box-shadow: 0 3px 16px #153e2805; }
-.dashboard-charts > section { padding: 24px; }
-.dashboard-charts > section:last-child { background: #f0f5ed; border-color: #e0e9dc; }
-.dashboard-bars { background: repeating-linear-gradient(to top, transparent 0, transparent 43px, #edf2ed 43px, #edf2ed 44px); }
-.driver-dashboard .dui-table th { background: #f3f6f3; font-size: 11px; letter-spacing: .035em; }
-.driver-dashboard .dui-table td { color: #40594e; font-size: 13px; }
-@media (max-width: 767px) {
-  .dashboard-welcome { grid-template-columns: 1fr; }
-  .dashboard-welcome-copy { padding: 27px; }
-  .dashboard-welcome-art { display: none; }
-  .dashboard-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .dashboard-charts { grid-template-columns: 1fr; }
-}
-@media (max-width: 380px) {
-  .driver-dashboard .dui-stat { padding: 14px; }
-  .driver-dashboard .dui-stat-value { font-size: 25px; }
-}
-
-.driver-dashboard .dashboard-charts > section:last-child {
-  background: transparent;
-  border-color: transparent;
-  box-shadow: none;
-}
-
-.battery-display { display: flex; align-items: center; justify-content: center; margin: 24px auto; width: min(100%, 240px); }
-.battery-shell { position: relative; height: 96px; flex: 1; overflow: hidden; border: 3px solid #197454; border-radius: 16px; background: #eef5ec; padding: 6px; }
-.battery-fill { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #9ed69c, #53bb88); transition: width .5s ease; }
-.battery-value { position: relative; z-index: 1; display: flex; height: 100%; align-items: center; justify-content: center; color: #103c2c; font-size: 32px; font-weight: 700; }
-.battery-terminal { width: 9px; height: 34px; background: #197454; border-radius: 0 5px 5px 0; margin-left: 3px; }
-.portal-page { max-width: 1120px; margin-inline: auto; }
-.portal-page > div:first-child h1 { color: #153e31; }
-.portal-page .dui-card { border-radius: 20px; border-color: #e0e9e2; box-shadow: 0 4px 22px #13392606; }
-.portal-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid #dce8df; border-radius: 20px; overflow: hidden; margin-top: 24px; background: white; }
-.portal-summary > div { padding: 23px; border-right: 1px solid #e6ede7; }
-.portal-summary > div:last-child { border: 0; }
-.portal-summary span { display: block; font-size: 12px; color: #647b6d; }
-.portal-summary strong { display: block; margin-top: 10px; font-size: 27px; color: #17513a; letter-spacing: -.04em; }
-.portal-page .dui-table th { background: #edf4ee; font-size: 11px; letter-spacing: .04em; }
-.portal-page .dui-table td { color: #3d5849; padding-block: 20px; }
-.portal-page .dui-table td:first-child { color: #183e2d; font-weight: 600; }
-.profile-page { max-width: 860px; }
-.profile-identity { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; padding: 28px; border-radius: 20px; background: #e8f1e5; border: 1px solid #d9e5d5; }
-.profile-avatar { width: 72px; height: 72px; border-radius: 22px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: #17513a; color: #d9f2b7; font-size: 25px; font-weight: 700; }
-.portal-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: .14em; color: #417553; }
-.profile-identity h2 { font-size: 23px; font-weight: 650; color: #193f2d; margin-block: 5px; }
-.profile-identity p:last-child { font-size: 13px; color: #647666; }
-.profile-identity > a { margin-left: auto; }
-.profile-fields { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 0; }
-.profile-fields dt, .profile-fields dd { padding: 16px 0; border-bottom: 1px solid #edf1ec; font-size: 14px; }
-.profile-fields dt { color: #718075; font-weight: 400; }
-.profile-fields dd { color: #244631; overflow-wrap: anywhere; font-weight: 500; }
-.payment-heading { padding-bottom: 20px; border-bottom: 1px solid #e2ebe2; margin-bottom: 12px; }
-.payment-heading h2 { font-size: 28px; font-weight: 650; color: #194a33; margin-top: 8px; }
-.payment-heading p { font-size: 13px; color: #6c7c6c; }
-.payment-amount { border-radius: 14px; background: #eef5eb; padding: 22px 16px; font-size: 23px; font-weight: 600; color: #164a32; }
-.booking-details-page { max-width: 760px; }
-.portal-empty { margin-top: 24px; padding: 44px 24px; text-align: center; border-radius: 20px; border: 1px dashed #b7cfbb; background: white; }
-.portal-empty h2 { font-size: 21px; font-weight: 600; color: #1e4933; }
-.portal-empty p { color: #6d7c70; margin: 12px 0 22px; font-size: 14px; }
-@media (max-width: 600px) {
-  .portal-summary { grid-template-columns: 1fr; }
-  .portal-summary > div { border-right: 0; border-bottom: 1px solid #e6ede7; padding: 16px 20px; }
-  .portal-summary strong { font-size: 24px; }
-  .profile-fields { grid-template-columns: 100px minmax(0, 1fr); }
-  .profile-identity { padding: 20px; gap: 14px; }
-  .profile-identity > a { margin-left: 0; }
-}
-
-.ev-green .charging-stop-button { background: #dc2626; border-color: #dc2626; color: white; border-radius: 999px; }
-.ev-green .charging-stop-button:hover:not(:disabled) { background: #b91c1c; border-color: #b91c1c; }
-.ev-green .charging-stop-button:disabled { opacity: .4; }
-
-/* Shared finishing touches for the signed-in portal. */
-.user-portal-shell { background: #f5f8f5; }
-.user-portal-shell > main { padding-top: 36px; padding-bottom: 56px; }
-.user-portal-shell #user-header { border-color: #e2eae3; box-shadow: 0 2px 12px #153c2604; }
-.portal-brand { display: inline-flex; align-items: center; gap: 9px; letter-spacing: -.04em; color: #173c2b; }
-.portal-brand-mark { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 34px; border-radius: 11px; color: #d3f6a4; background: #125238; }
-.page-intro { padding-bottom: 4px; }
-.page-intro > p:first-child { display: inline-flex; align-items: center; gap: 8px; color: #46715a; font-size: 10px; letter-spacing: .16em; }
-.page-intro > p:first-child::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #28a36e; }
-.page-intro h1 { font-size: clamp(27px, 3vw, 35px); line-height: 1.2; color: #183e2d; font-weight: 650; }
-.page-intro > p:last-child { font-size: 14px; max-width: 530px; color: #6b7d70; }
-.user-portal-shell .dui-btn { min-height: 40px; border-radius: 12px; }
-.user-portal-shell .dui-btn-sm { min-height: 32px; }
-.user-portal-shell .dui-btn-primary { background: #15563c; border-color: #15563c; }
-.user-portal-shell .dui-btn-primary:hover:not(:disabled) { background: #0c402b; border-color: #0c402b; }
-.user-portal-shell .dui-btn:disabled { cursor: not-allowed; }
-.user-portal-shell .dui-input, .user-portal-shell .dui-select { border-radius: 10px; border-color: #d8e3d9; color: #284c36; }
-.user-portal-shell .dui-input:focus, .user-portal-shell .dui-select:focus { outline: 2px solid #a7d9b8; outline-offset: 2px; }
-.user-portal-shell .dui-badge { border-radius: 7px; font-size: 11px; }
-.user-portal-shell .portal-page > a { font-size: 13px; font-weight: 600; text-underline-offset: 4px; }
-.user-portal-shell .dui-card { box-shadow: 0 4px 20px #1e492406; }
-.user-portal-shell .dui-table tbody tr:last-child { border-bottom: 0; }
-.user-portal-shell .dui-table tbody tr:hover { background: #f4f8f3; }
-.user-portal-shell .dui-table td:last-child .dui-btn { background: #eef5ed; color: #23623e; }
-.user-portal-shell .profile-fields dd { line-height: 1.6; }
-.user-portal-shell footer { margin-top: 12px; }
-.user-portal-shell footer .dui-footer-title { letter-spacing: .12em; font-size: 10px; opacity: .65; }
-.user-portal-shell footer section { gap: 10px; font-size: 13px; }
-.user-portal-shell .charging-stop-button { background: #dc2626; border-color: #dc2626; color: white; }
-@media (max-width: 640px) {
-  .user-portal-shell > main { padding-top: 24px; padding-bottom: 32px; }
-  .portal-brand { font-size: 17px; gap: 6px; }
-  .portal-brand-mark { width: 26px; height: 29px; border-radius: 8px; }
-  .user-portal-shell .dui-table { min-width: 600px; }
-  .page-intro { margin-bottom: 20px; }
-}
-
-.account-screen { background: #f5f8f3; color: #193c2d; }
-.account-stack { display: flex; flex-direction: column; align-items: center; gap: 28px; max-width: 780px; margin: 0 auto; padding: 40px 20px 64px; }
-.account-intro { width: 100%; text-align: center; }
-.account-intro > p:first-child { font-size: 10px; letter-spacing: .2em; color: #34754f; }
-.account-intro h1 { margin-top: 14px; font-size: clamp(29px, 4vw, 42px); line-height: 1.15; font-weight: 650; letter-spacing: -.04em; }
-.account-intro > p:last-of-type { margin: 14px auto 0; max-width: 490px; font-size: 14px; line-height: 1.75; color: #6a7d6e; }
-.account-benefit { margin: 22px auto 0; padding: 15px 22px; max-width: 550px; border-radius: 16px; background: #e7f0e1; border: 1px solid #dce8d5; }
-.account-benefit p:first-child { font-size: 14px; color: #24583a; }
-.account-benefit p:last-child { font-size: 12px; line-height: 1.65; margin-top: 5px; color: #61775f; }
-.account-form-card { width: 100%; max-width: 550px; border-radius: 22px; border-color: #dfe8dd; box-shadow: 0 10px 32px #23412608; }
-.account-form-card > .dui-card-body { padding: 30px; }
-.account-form-card .dui-card-title { font-size: 24px; letter-spacing: -.025em; color: #214932; }
-.account-form-card .dui-input, .account-form-card .dui-select { border-radius: 10px; border-color: #d6e2d3; min-height: 44px; }
-.account-form-card .dui-input:focus, .account-form-card .dui-select:focus { outline: 2px solid #b7dcb5; outline-offset: 2px; }
-.account-form-card .dui-btn-primary { border-radius: 11px; min-height: 44px; background: #17633e; border-color: #17633e; }
-.account-form-card .dui-fieldset-legend { font-size: 12px; color: #50715a; }
-.account-form-card label { font-size: 13px; color: #365440; }
-.account-form-card > .dui-card-body > p:last-child { border-top: 1px solid #edf1ea; padding-top: 20px; }
-@media (max-width: 600px) {
-  .account-stack { padding-top: 28px; gap: 22px; }
-  .account-form-card > .dui-card-body { padding: 22px; }
-}
-
-.account-screen { display: flex; flex-direction: column; }
-.account-stack { width: 100%; flex: 1; }
-.account-form-card > .dui-card-body > h2 { display: block; width: 100%; text-align: center; }
-.account-form-card > .dui-card-body > h2 + p { text-align: center; }
-
-.landing-screen { background: #f8faf5; color: #142e23; }
-.landing-hero { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 60px; max-width: 1240px; margin: auto; padding: 72px 32px; }
-.landing-hero h1 { font-size: clamp(42px, 5.3vw, 68px); line-height: 1.06; letter-spacing: -.055em; color: #172e24; }
-.landing-hero h1 span { color: #178052; }
-.landing-hero > div > p { color: #68796c; }
-.landing-screen .landing-primary { background: #164d35; border: 1px solid #164d35; color: white; border-radius: 12px; min-height: 46px; padding-inline: 22px; }
-.landing-screen .landing-primary:hover { background: #0b3924; }
-.landing-art { position: relative; overflow: hidden; border-radius: 32px; padding: 38px 15px 24px; background: radial-gradient(circle at 55% 40%, #e7f3d7, #d6e8cc); border: 1px solid #cfdfc6; }
-.landing-art > svg { width: 100%; height: auto; }
-.landing-art > span { color: #31583d; }
-.landing-screen #how-it-works { padding-top: 64px; padding-bottom: 72px; }
-.landing-screen #how-it-works h2 { font-size: clamp(25px, 3vw, 36px); color: #203f2b; letter-spacing: -.04em; }
-.landing-screen #how-it-works article { border-color: #dde7d8; border-radius: 20px; transition: transform .2s, box-shadow .2s; }
-.landing-screen #how-it-works article:hover { transform: translateY(-3px); box-shadow: 0 10px 25px #2f4c2009; }
-.landing-screen #how-it-works article h3 { color: #21462e; }
-@media (max-width: 800px) {
- .landing-hero { grid-template-columns: 1fr; gap: 32px; padding: 40px 22px; }
- .landing-art { width: 100%; max-width: 520px; justify-self: center; }
-}
-@media (max-width: 480px) {
- .landing-screen header .dui-navbar { justify-content: center; }
- .landing-hero h1 { font-size: 43px; }
-}
-
-.booking-mobile-cards { display: none; }
-.bookings-page > a[href="/user/bookings/new"] { display: inline-flex; background: #15563c; color: white; padding: 12px 20px; border-radius: 12px; text-decoration: none; float: right; margin-top: -70px; }
-@media (max-width: 767px) {
- .booking-desktop-table { display: none; }
- .booking-mobile-cards { display: grid; gap: 12px; }
- .bookings-page > a[href="/user/bookings/new"] { float: none; margin-top: 0; }
-}
-
-.driver-dashboard .illustrated-summary { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 20px 16px; min-height: 130px; background: linear-gradient(120deg, #fff 55%, #f7faf2); }
-.illustrated-summary .summary-copy { min-width: 0; }
-.driver-dashboard .illustrated-summary .dui-stat-value { font-size: clamp(22px, 2.2vw, 29px); white-space: nowrap; }
-.summary-illustration { width: 74px; height: 80px; flex-shrink: 0; }
-@media (max-width: 480px) {
- .driver-dashboard .illustrated-summary { padding: 14px 10px; gap: 2px; }
- .summary-illustration { width: 42px; height: 58px; }
- .driver-dashboard .illustrated-summary .dui-stat-title { font-size: 10px; white-space: normal; }
- .driver-dashboard .illustrated-summary .dui-stat-value { font-size: 19px; }
-}
-
-.driver-dashboard .illustrated-summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
-.illustrated-summary .summary-action { grid-column: 1 / -1; margin-top: 12px; width: 100%; background: #edf5e9; border: 1px solid #d6e7cd; color: #23583a; justify-content: space-between; }
-.illustrated-summary .summary-action:hover { background: #dfeeda; }
-.user-header-dock.dui-dock { gap: 8px; }
-.user-header-dock.dui-dock > a { background: #f3f4f6; border-radius: 11px; padding-top: 3px; padding-bottom: 6px; }
-.user-header-dock.dui-dock > a:hover { background: #e9efea; }
-.user-header-dock.dui-dock > a[aria-current="page"] { background: #e8f3e9; }
-.notification-nav { flex-direction: column; gap: 2px; width: 76px; height: 56px; background: #f3f4f6; padding-bottom: 6px; }
-.notification-nav-label { font-size: 10px; }
-@media (max-width: 480px) {
- .user-header-dock.dui-dock { gap: 4px; }
- .notification-nav { width: 68px; }
-}
-
-.user-header-dock.dui-dock > a,
-.user-header-dock.dui-dock > a[aria-current="page"],
-.notification-nav { background: transparent; }
-@media (hover: hover) {
-  .user-header-dock.dui-dock > a:hover,
-  .notification-nav:hover { background: #f3f4f6; }
-}
-.booking-summary-art > div { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-.booking-summary-art .summary-illustration { width: 76px; height: 80px; }
-@media (max-width: 600px) {
- .booking-summary-art .summary-illustration { width: 60px; height: 64px; }
-}
-
-.notification-popup {
-  position: fixed; top: 90px; right: 20px; z-index: 100;
-  display: flex; align-items: flex-start; gap: 12px;
-  width: min(420px, calc(100vw - 32px)); padding: 18px;
-  border: 1px solid #bcdcc4; border-left: 4px solid #168053;
-  border-radius: 16px; background: #fff; color: #1c3f2b;
-  box-shadow: 0 12px 40px #14392324;
-}
-.notification-popup-icon { padding: 9px; border-radius: 12px; background: #eaf6eb; color: #168053; }
-@media (max-width: 640px) { .notification-popup { top: 132px; right: 16px; } }
