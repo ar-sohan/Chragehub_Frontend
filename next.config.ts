@@ -9,6 +9,8 @@ const API_URL = (process.env.API_URL ?? 'http://localhost:3000').replace(/\/$/, 
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  // Don't write AGENTS.md / CLAUDE.md into the repo on dev start.
+  agentRules: false,
   output: 'standalone',
   poweredByHeader: false,
   async rewrites() {

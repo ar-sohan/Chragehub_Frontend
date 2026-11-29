@@ -3,7 +3,7 @@ import { useId, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
 const control =
-  'w-full rounded-[var(--radius-md)] border border-line-strong bg-surface px-3 text-ink ' +
+  'rounded-[var(--radius-md)] border border-line-strong bg-surface px-3 text-ink ' +
   'placeholder:text-ink-3 hover:border-ink-2 focus:border-park focus:outline-none focus:ring-2 focus:ring-park/20 ' +
   'aria-[invalid=true]:border-fault disabled:bg-concrete disabled:text-ink-3';
 
@@ -39,15 +39,15 @@ export function Field({ label, hint, error, className, children }: FieldProps) {
 }
 
 export function Input({ className, ...props }: ComponentProps<'input'>) {
-  return <input className={cn(control, 'h-10', className)} {...props} />;
+  return <input className={cn(control, 'h-10', !className?.includes('w-') && 'w-full', className)} {...props} />;
 }
 
 export function Select({ className, ...props }: ComponentProps<'select'>) {
-  return <select className={cn(control, 'h-10 pr-8', className)} {...props} />;
+  return <select className={cn(control, 'h-10 pr-8', !className?.includes(' w-') && !className?.startsWith('w-') && 'w-full', className)} {...props} />;
 }
 
 export function Textarea({ className, ...props }: ComponentProps<'textarea'>) {
-  return <textarea className={cn(control, 'min-h-24 py-2 leading-relaxed', className)} {...props} />;
+  return <textarea className={cn(control, 'w-full min-h-24 py-2 leading-relaxed', className)} {...props} />;
 }
 
 export function Checkbox({ label, className, ...props }: ComponentProps<'input'> & { label: ReactNode }) {
