@@ -9,6 +9,8 @@ import './globals.css';
 
 import type { Metadata, Viewport } from 'next';
 
+import { Providers } from './providers';
+
 export const metadata: Metadata = {
   title: { default: 'ChargeHub · EV parking and charging in Dhaka', template: '%s · ChargeHub' },
   description:
@@ -20,7 +22,9 @@ export const viewport: Viewport = { themeColor: '#1d2b33' };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }
