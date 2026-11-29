@@ -83,3 +83,6 @@ export const WEEKDAYS = [
 export function plural(n: number, one: string, many = `${one}s`) {
   return `${n} ${n === 1 ? one : many}`;
 }
+
+export const methodName = (p: { method: string; instrument?: string | null }) =>
+  p.method === 'CARD' ? (p.instrument ?? 'Card') : p.method === 'BKASH' ? 'bKash' : 'Nagad';
