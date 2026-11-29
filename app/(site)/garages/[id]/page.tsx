@@ -81,7 +81,7 @@ function GaragePage() {
 
   const quote = useQuery({
     queryKey: ['quote', sel?.bayId, startsAt, endsAt],
-    queryFn: () => api.get<Quote>('/bookings/quote', { bayId: sel!.bayId, startsAt: startsAt!, endsAt: endsAt! }),
+    queryFn: () => api.get<Quote>('/bookings/quote', { bayId: sel?.bayId, startsAt, endsAt }),
     enabled: Boolean(sel && startsAt && endsAt),
     retry: false,
   });
@@ -89,7 +89,7 @@ function GaragePage() {
   const hold = useMutation({
     mutationFn: () =>
       api.post<Booking>('/bookings', {
-        bayId: sel!.bayId,
+        bayId: sel?.bayId,
         startsAt,
         endsAt,
         vehiclePlate: plate || undefined,

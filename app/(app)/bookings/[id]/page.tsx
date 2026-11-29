@@ -50,7 +50,7 @@ function BookingPage() {
 
   const payments = useQuery({
     queryKey: ['payments', 'booking', b?.reference, b?.status],
-    queryFn: () => api.get<Paginated<Payment>>('/payments', { q: b!.reference, pageSize: 10 }),
+    queryFn: () => api.get<Paginated<Payment>>('/payments', { q: b?.reference, pageSize: 10 }),
     enabled: Boolean(b && isDriver),
   });
 

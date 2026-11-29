@@ -123,7 +123,7 @@ export default function TechnicianHome() {
           ) : (
             <>
               <TicketList tickets={boardItems} showDistance />
-              <Pagination page={page} pageCount={board.data!.pageCount} onPage={setPage} />
+              <Pagination page={page} pageCount={board.data?.pageCount ?? 1} onPage={setPage} />
             </>
           )}
         </>

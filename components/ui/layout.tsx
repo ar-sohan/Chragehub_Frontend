@@ -47,7 +47,7 @@ export function Panel({
           {aside}
         </div>
       ) : null}
-      <div className={cn('p-5', bodyClassName)}>{children}</div>
+      <div className={cn(!bodyClassName?.includes('p-0') && 'p-5', bodyClassName)}>{children}</div>
     </section>
   );
 }

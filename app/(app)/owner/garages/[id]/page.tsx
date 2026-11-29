@@ -234,7 +234,7 @@ function BayDialog({ garageId, bay, onClose, onSaved }: { garageId: string; bay:
     },
   });
   const remove = useMutation({
-    mutationFn: () => api.delete(`/owner/bays/${existing!.id}`),
+    mutationFn: () => api.delete(`/owner/bays/${existing?.id}`),
     onSuccess: () => {
       toast('Bay removed');
       onSaved();
