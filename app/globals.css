@@ -1,1 +1,124 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+/*
+ * ChargeHub design tokens.
+ *
+ * The visual language comes from car-park wayfinding. Colour is information,
+ * never decoration:
+ *   park   (blue)   parking bays
+ *   charge (green)  charging bays, success
+ *   mark   (yellow) line-marking yellow: holds, things waiting on you
+ *   fault  (red)    out of service, errors
+ * One type family (Barlow, modelled on road signage); the condensed cut is
+ * used for bay plates and headings.
+ */
+@theme {
+  --font-sans: 'Barlow', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Barlow', ui-sans-serif, sans-serif;
+
+  --color-concrete: #eef1f0;
+  --color-surface: #ffffff;
+  --color-line: #cfd7d5;
+  --color-line-strong: #a9b5b2;
+  --color-ink: #1d2b33;
+  --color-ink-2: #4b5c65;
+  --color-ink-3: #74838b;
+
+  --color-park: #2350b8;
+  --color-park-soft: #e6ecfa;
+  --color-charge: #0b7350;
+  --color-charge-soft: #e1f1ea;
+  --color-mark: #f0c02f;
+  --color-mark-soft: #fcf3d4;
+  --color-mark-ink: #6b5200;
+  --color-fault: #bf3326;
+  --color-fault-soft: #f8e5e2;
+
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 8px;
+
+  /* Type scale (ratio ~1.2), sizes in rem with matching line heights */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.15rem;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.35rem;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.6rem;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 1.9rem;
+  --text-2xl: 1.875rem;
+  --text-2xl--line-height: 2.2rem;
+  --text-3xl: 2.375rem;
+  --text-3xl--line-height: 2.6rem;
+  --text-4xl: 3rem;
+  --text-4xl--line-height: 3.1rem;
+}
+
+@layer base {
+  html {
+    background: var(--color-concrete);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100dvh;
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.005em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Numbers that line up: money, times, kWh, counts. */
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-park);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-mark);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Leaflet controls in the house style */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #dfe5e3;
+}
+.leaflet-control-zoom a {
+  color: var(--color-ink) !important;
+}
+.leaflet-control-attribution {
+  font-size: 11px;
+}
