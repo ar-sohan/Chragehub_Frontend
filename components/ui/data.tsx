@@ -141,18 +141,20 @@ export function Bars({
   height?: number;
 }) {
   const max = Math.max(1, ...data.map((d) => d.value));
-  const w = 100 / Math.max(1, data.length);
+  const w = 100 / Math.max(6, data.length);
+  const offset = (100 - w * data.length) / 2;
   return (
     <figure>
       <svg viewBox={`0 0 100 ${height}`} preserveAspectRatio="none" className="h-32 w-full" role="img" aria-label="Bar chart">
+        <rect x="0" y={height - 0.6} width="100" height="0.6" className="fill-line-strong" />
         {data.map((d, i) => {
           const h = (d.value / max) * (height - 4);
           return (
             <rect
               key={d.label}
-              x={i * w + w * 0.15}
+              x={offset + i * w + w * 0.2}
               y={height - h}
-              width={w * 0.7}
+              width={w * 0.6}
               height={Math.max(h, d.value ? 1.5 : 0.6)}
               className={d.value ? 'fill-ink' : 'fill-line'}
             >
@@ -161,9 +163,18 @@ export function Bars({
           );
         })}
       </svg>
-      <figcaption className="mt-1 flex justify-between text-xs text-ink-3">
-        <span>{data[0]?.label}</span>
-        <span>{data[data.length - 1]?.label}</span>
+      <figcaption className="mt-1 flex text-xs text-ink-3" style={{ paddingInline: `${offset}%` }}>
+        {data.length <= 8
+          ? data.map((d) => (
+              <span key={d.label} className="flex-1 text-center">
+                {d.label}
+              </span>
+            ))
+          : [data[0], data[data.length - 1]].map((d, i) => (
+              <span key={d.label} className={i ? 'ml-auto' : ''}>
+                {d.label}
+              </span>
+            ))}
       </figcaption>
     </figure>
   );

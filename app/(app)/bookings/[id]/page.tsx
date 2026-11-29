@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ChevronLeft, Navigation } from 'lucide-react';
 import Link from 'next/link';
 import { useParams, useSearchParams } from 'next/navigation';
-import { Suspense, useEffect, useState, type FormEvent } from 'react';
+import { Suspense, useState, type FormEvent } from 'react';
 
 import { PaymentOptions } from '@/components/booking/payment-options';
 import { ReportIssueDialog } from '@/components/booking/report-issue';
@@ -20,6 +20,7 @@ import { bdt, formatDateTime, formatDuration, formatTime, formatWindow } from '@
 import { formData } from '@/lib/forms';
 import { useSession } from '@/lib/session';
 import type { Booking, Paginated, Payment } from '@/lib/types';
+import { useNow } from '@/lib/use-now';
 
 const STEPS = [
   ['Held', ['PENDING_PAYMENT']],
@@ -28,22 +29,13 @@ const STEPS = [
   ['Done', ['COMPLETED']],
 ] as const;
 
-function useNow(intervalMs = 1000) {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    const t = setInterval(() => setNow(Date.now()), intervalMs);
-    return () => clearInterval(t);
-  }, [intervalMs]);
-  return now;
-}
-
 function BookingPage() {
   const { id } = useParams<{ id: string }>();
   const returning = useSearchParams().get('payment');
   const { user } = useSession();
   const qc = useQueryClient();
   const toast = useToast();
-  const now = useNow();
+  const now = useNow(1000);
   const [cancelOpen, setCancelOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
 
